@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Exercise 7 – Browser Compatibility</title>
+</head>
+<body>
+  <h1>Browser Compatibility Demo</h1>
+  <button id="compatBtn">Click me!</button>
+  <p id="message"></p>
+
+  <script>
+    // Get the button and message elements
+    const btn = document.getElementById('compatBtn');
+    const msg = document.getElementById('message');
+
+    // Function to run when button is clicked
+    function sayHello() {
+      msg.textContent = "Hello, world! (Button clicked)";
+      alert("Hello, world!");
+    }
+
+    // Check if the browser supports modern addEventListener
+    if (window.addEventListener) {
+      btn.addEventListener('click', sayHello); // Modern browsers
+    } 
+    else if (window.attachEvent) {
+      btn.attachEvent('onclick', sayHello); // Old IE (<9)
+    }
+  </script>
+</body>
+</html>

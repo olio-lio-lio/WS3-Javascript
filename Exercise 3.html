@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Exercise 1 – Minimal</title>
+</head>
+<body>
+  <h1 id="demo">Hello!</h1> <!-- Initial text -->
+
+  <button onclick="document.getElementById('demo').textContent = 'Welcome!'">
+    Click me
+  </button>
+
+  <script>
+    // Also show text on console when the page finishes loading
+    window.addEventListener("load", function() {
+      console.log("Page fully loaded!");
+    });
+  </script>
+</body>
+</html>

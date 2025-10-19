@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Exercise 5 – Dynamic Listeners</title>
+</head>
+<body>
+  <h1 id="myH1">Click me!</h1>
+  <!-- 
+    Header that will show a popup when clicked. 
+    We’ll dynamically attach/remove the click listener to demonstrate event handling.
+  -->
+
+  <div>
+    <button id="addBtn">Add listener</button>
+    <button id="removeBtn">Remove listener</button>
+    <!-- Buttons to control the click listener on the header -->
+  </div>
+
+  <script>
+    // Grab the header element to attach the listener to
+    const element = document.getElementById('myH1');
+
+    // Function to show a simple greeting
+    // Separated to add/remove the listener easily without redefining the function.
+    function sayHello() {
+      alert("Hello World!");
+    }
+
+    // Add click listener dynamically when "Add listener" button is clicked
+    // Using a named function to remove it easier later on
+    document.getElementById('addBtn').addEventListener('click', function() {
+      element.addEventListener('click', sayHello);
+      console.log("Listener added"); 
+      // Console log helps confirm in dev tools that listener was added
+    });
+
+    // Remove click listener dynamically when "Remove listener" button is clicked
+    document.getElementById('removeBtn').addEventListener('click', function() {
+      element.removeEventListener('click', sayHello);
+      console.log("Listener removed"); 
+      // Named function to ensure we remove the same listener we added before
+    });
+  </script>
+</body>
+</html>
+

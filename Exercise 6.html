@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Exercise 6 – Multiple Event Listeners</title>
+</head>
+<body>
+  <h1 id="myTitle">Click or hover on me!</h1>
+
+  <script>
+    // Get reference to the h1 element
+    const title = document.getElementById("myTitle");
+
+    // Define a few separate functions
+    function showAlert() {
+      alert("You clicked the title!");
+    }
+
+    function logMessage() {
+      console.log("Title was clicked.");
+    }
+
+    function changeColor() {
+      title.style.color = "blue";
+    }
+
+    function resetColor() {
+      title.style.color = "black";
+    }
+
+    // Added multiple listeners for different behaviors
+    title.addEventListener("click", showAlert);
+    title.addEventListener("click", logMessage);
+    title.addEventListener("mouseover", changeColor);
+    title.addEventListener("mouseout", resetColor);
+  </script>
+</body>
+</html>

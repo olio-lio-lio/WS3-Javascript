@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Exercise 2 – HTML Event Attributes with Enter Key Focus</title>
+</head>
+<body>
+  <h1>Event Attributes Demo</h1>
+
+  <!-- First and second input fields -->
+  <p>Type your in name and press ENTER to move to the next box:</p>
+  <input type="text" id="first" placeholder="First name">
+  <input type="text" id="second" placeholder="Last name">
+
+  <hr>
+
+  <!-- Form with onsubmit : return false to prevent page reload -->
+  <p>Submit your e-mail address:</p>
+  <form id="myForm" onsubmit="alert('Thank you for adding your contact info!'); return false;">
+    <input type="text" id="emailInput" placeholder="E-mail address">
+    <button type="submit">Submit</button>
+  </form>
+
+  <hr>
+
+   <!-- Button shows alerts on mouseover/mouseout -->
+  <p>Hover over the button to see the 2 greetings!:</p>
+  <button onmouseover="alert('Thank You!')" onmouseout="alert('See you again!')">
+    Hover over me!
+  </button>
+
+  <script>
+    // Move focus from first -> second -> form input on Enter
+    const firstInput = document.getElementById("first");
+    const secondInput = document.getElementById("second");
+    const emailInput = document.getElementById("emailInput");
+
+    firstInput.addEventListener("keydown", function(event) {
+      if (event.key === "Enter") {
+        event.preventDefault(); // Prevent form submit if inside a form, stay on page
+        secondInput.focus();
+      }
+    });
+
+    secondInput.addEventListener("keydown", function(event) {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        emailInput.focus();
+      }
+    });
+  </script>
+</body>
+</html>

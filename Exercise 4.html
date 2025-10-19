@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Exercise 4 – Common JavaScript Events</title>
+</head>
+
+<!-- onload = runs when the page finishes loading -->
+<body onload="alert('Page loaded!')">
+  <h1>Common JavaScript Events</h1>
+
+  <!-- onchange = fires when a dropdown selection changes -->
+  <p>Try changing the option below:</p>
+  <select onchange="alert('Selection changed!')">
+    <option>Option 1</option>
+    <option>Option 2</option>
+    <option>Option 3</option>
+  </select>
+
+  <hr>
+
+  <!-- onmouseover / onmouseout = swap images -->
+  <p>Move your mouse over the image below:</p>
+  <img 
+    src="image.jpg" 
+    onmouseover="this.src='hover.jpg'" 
+    onmouseout="this.src='image.jpg'" 
+    alt="Hover Image" 
+    width="200"
+  >
+
+  <hr>
+
+  <!-- onkeydown = fires when you press a key -->
+  <p>Click inside the box and press any key:</p>
+  <input 
+    type="text" 
+    onkeydown="alert('Key pressed!')" 
+    placeholder="Type something..."
+  >
+</body>
+</html>
